@@ -1,0 +1,52 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audiomusican't</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'img/logo.png' %}" alt="Audiomusican't" class="logo-img">
+                
+            </a>
+        </div>
+    </nav>
+
+
+    <header class="hero">
+        <div class="hero-content">
+            <h2>Explora nuestras categorías</h2>
+            <p>Encuentra guitarras para cada estilo y nivel</p>
+        </div>
+    </header>
+
+
+    <main class="contenedor">
+        <div class="grid-container">
+            {% for categoria in categorias %}
+                <div class="card">
+                    <div class="card-content">
+                        <h3>{{ categoria.nombre }}</h3>
+                        <a href="{% url 'categoria' categoria.id %}" class="btn">Ver productos</a>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No hay categorías disponibles.</p>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 Audiomusican't</p>
+    </footer>
+
+</body>
+</html>

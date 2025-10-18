@@ -1,0 +1,56 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra - Audiomusican't</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'img/logo.png' %}" alt="Audiomusican't" class="logo-img">
+            </a>
+        </div>
+    </nav>
+
+
+    <div class="volver-container">
+        <a href="javascript:history.back()" class="btn volver">← Volver</a>
+    </div>
+
+
+    <main class="contenedor" style="text-align: center; padding: 50px 20px;">
+        <h2>NO HAY, NO LO PIDIERON  >:v</h2>
+
+
+        <div style="margin-top: 30px;">
+            <video id="videoDivertido" width="800" height="600" controls autoplay muted>
+                <source src="{% static 'misterio/troleo.mp4' %}" type="video/mp4">
+                Tu navegador no soporta la reproducción de video.
+            </video>
+        </div>
+    </main>
+
+
+    <footer class="footer">
+        <p>© 2025 Audiomusican't</p>
+    </footer>
+
+    <!-- toda esta parte opcional y comica viene con patrocinio del jarvis pq ni idea como hacer esto desde cero xd saludos profe -->
+    <script>
+        const video = document.getElementById('videoDivertido');
+        const params = new URLSearchParams(window.location.search);
+        if(params.get('from') === 'detalle'){
+            video.muted = false; 
+            video.play();        
+        }
+    </script>
+
+</body>
+</html>

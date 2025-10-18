@@ -1,0 +1,54 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ categoria.nombre }} Audiomusican't</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'img/logo.png' %}" alt="Audiomusican't" class="logo-img">
+                
+            </a>
+        </div>
+    </nav>
+
+
+    <div class="volver-container">
+        <a href="javascript:history.back()" class="btn volver">← Volver</a>
+    </div>
+
+
+    <main class="contenedor">
+        <h2>{{ categoria.nombre }}</h2>
+        <div class="grid-container">
+            {% for guitarra in guitarras %}
+                <div class="card">
+                    <div class="card-image">
+                        <img src="{{ guitarra.imagen }}" alt="{{ guitarra.nombre }}">
+                    </div>
+                    <div class="card-content">
+                        <h3>{{ guitarra.nombre }}</h3>
+                        <p class="precio">${{ guitarra.precio }}</p>
+                        <a href="{% url 'detalle_guitarra' guitarra.id %}" class="btn">Ver detalles</a>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No hay guitarras disponibles en esta categoría.</p>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 Audiomusican't</p>
+    </footer>
+
+</body>
+</html>

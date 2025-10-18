@@ -1,0 +1,47 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ guitarra.nombre }} - Audiomusican't</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'img/logo.png' %}" alt="Audiomusican't" class="logo-img">
+            </a>
+        </div>
+    </nav>
+
+    <div class="volver-container">
+        <button class="btn volver" onclick="window.history.back();">← Volver</button>
+    </div>
+
+    <main class="contenedor detalle">
+        <div class="detalle-container">
+            <div class="detalle-imagen">
+                <img src="{{ guitarra.imagen }}" alt="{{ guitarra.nombre }}">
+            </div>
+            <div class="detalle-info">
+                <h2>{{ guitarra.nombre }}</h2>
+                <p class="precio">Precio: ${{ guitarra.precio }}</p>
+                <p><strong>Stock:</strong> {{ guitarra.stock }}</p>
+                <p class="descripcion">{{ guitarra.descripcion }}</p>
+                
+                <!-- Botón Comprar con query param para desmutear video -->
+                <a href="{% url 'compra' %}?from=detalle" class="btn">Comprar..?</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 Audiomusican't</p>
+    </footer>
+
+</body>
+</html>
