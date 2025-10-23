@@ -1,4 +1,4 @@
-/* === RESET GENERAL === */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,7 +6,7 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* === ESTRUCTURA GENERAL === */
+
 html, body {
     height: 100%;
     display: flex;
@@ -22,7 +22,7 @@ main {
     flex: 1;
 }
 
-/* === NAVBAR HORIZONTAL === */
+
 .navbar {
     background-color: #222;
     color: white;
@@ -32,7 +32,7 @@ main {
 .navbar-container {
     display: flex;
     justify-content: space-between;
-    align-items: center; /* centra verticalmente logo y links */
+    align-items: center; 
 }
 
 .logo {
@@ -107,7 +107,7 @@ main {
     opacity: 0.9;
 }
 
-/* === GRID DE CATEGORÍAS / PRODUCTOS === */
+
 .contenedor {
     width: 90%;
     max-width: 1200px;
@@ -120,7 +120,7 @@ main {
     gap: 25px;
 }
 
-/* === TARJETAS / VITRINA === */
+
 .card {
     background-color: white;
     border-radius: 12px;
@@ -175,7 +175,7 @@ main {
     margin-bottom: 10px;
 }
 
-/* === BOTONES === */
+
 .btn {
     display: inline-block;
     background-color: #009688;
@@ -190,7 +190,7 @@ main {
     background-color: #00796b;
 }
 
-/* === DETALLE DE PRODUCTO === */
+
 .detalle-container {
     display: flex;
     flex-wrap: wrap;
@@ -229,7 +229,7 @@ main {
     line-height: 1.5;
 }
 
-/* === FOOTER === */
+
 .footer {
     background-color: #222;
     color: white;
